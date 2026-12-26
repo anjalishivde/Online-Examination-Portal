@@ -1,0 +1,130 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View question</title>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/questions.css' %}">
+
+</head>
+
+<body>
+     <a href="/examportalapp/giveaddquestion/"> Add Question</a> &nbsp; &nbsp; 
+    <a href="/examportalapp/giveviewquestion/">View Question</a> &nbsp; &nbsp; 
+    <a href="/examportalapp/giveupdatequestion/"> Update Question</a> &nbsp; &nbsp; 
+    <a href="/examportalapp/givedeletequestion/"> Delete Question</a> &nbsp; &nbsp;
+    <a href="/examportalapp/givemeshowallquestion/"> Show All Questions</a> &nbsp; &nbsp;
+    <a href="/examportalapp/">Home Page</a>
+
+    <hr>
+
+    <form>
+        qno : <input type="number" name="qno" placeholder="Enter Question number" value="{{qdata.qno}}"> <br><br>
+        qtext : <input type="text" name="qtext" placeholder="Enter Qjuestion text" value="{{qdata.qtext}}"> <br><br>
+        op1 :<input type="text" name="op1" placeholder="Enter option 1" value="{{qdata.op1}}"> <br><br>
+        op2 :<input type="text" name="op2" placeholder="Enter option 2" value="{{qdata.op2}}"> <br><br>
+        op3 :<input type="text" name="op3" placeholder="Enter option 3" value="{{qdata.op3}}"> <br><br>
+        op4 :<input type="text" name="op4" placeholder=" Enter option 4" value="{{qdata.op4}}"> <br><br>
+        subject :<input type="text" name="subject" placeholder="Enter subject" value="{{qdata.subject}}"> <br><br>
+        ans : <input type="text" name="answer" placeholder="Enter answer" value="{{qdata.ans}}"> <br><br>
+
+        <input type="submit" value="View Questions" formaction="/examportalapp/viewquestion/">
+
+
+    </form> <br><br>
+    <span>{{message}}</span>
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Question</title>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/questions.css' %}">
+</head>
+
+<body>
+
+    <a href="/examportalapp/giveaddquestion/">Add Question</a> &nbsp;&nbsp;
+    <a href="/examportalapp/giveviewquestion/">View Question</a> &nbsp;&nbsp;
+    <a href="/examportalapp/giveupdatequestion/">Update Question</a> &nbsp;&nbsp;
+    <a href="/examportalapp/givedeletequestion/">Delete Question</a> &nbsp;&nbsp;
+    <a href="/examportalapp/givemeshowallquestion/">Show All Questions</a> &nbsp;&nbsp;
+    <a href="/examportalapp/">Home Page</a>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        qno :
+        <input type="number" name="qno"
+               placeholder="Enter Question Number"
+               value="{{qdata.qno}}">
+        <br><br>
+
+        qtext :
+        <input type="text" name="qtext"
+               placeholder="Enter Question Text"
+               value="{{qdata.qtext}}">
+        <br><br>
+
+        op1 :
+        <input type="text" name="op1"
+               placeholder="Enter Option 1"
+               value="{{qdata.op1}}">
+        <br><br>
+
+        op2 :
+        <input type="text" name="op2"
+               placeholder="Enter Option 2"
+               value="{{qdata.op2}}">
+        <br><br>
+
+        op3 :
+        <input type="text" name="op3"
+               placeholder="Enter Option 3"
+               value="{{qdata.op3}}">
+        <br><br>
+
+        op4 :
+        <input type="text" name="op4"
+               placeholder="Enter Option 4"
+               value="{{qdata.op4}}">
+        <br><br>
+
+        subject :
+        <input type="text" name="subject"
+               placeholder="Enter Subject"
+               value="{{qdata.subject}}">
+        <br><br>
+
+        ans :
+        <input type="text" name="answer"
+               placeholder="Enter Answer"
+               value="{{qdata.ans}}">
+        <br><br>
+
+        <input type="submit"
+               value="View Question"
+               formaction="/examportalapp/viewquestion/">
+
+    </form>
+
+    <br><br>
+
+    {% if message %}
+        <span>{{message}}</span>
+    {% endif %}
+
+</body>
+
+</html>

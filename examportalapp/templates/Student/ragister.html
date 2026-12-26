@@ -1,0 +1,213 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Ragister page</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+</head>
+
+<body>
+    <a href="/examportalapp/">Home Page</a>
+
+    <form>
+        username : <input type="text" name="username" placeholder="Enter your username"><br> <br>
+        pasword : <input type="text" name="password" placeholder="Enter your password"> <br> <br>
+        mobno : <input type="tel" name="mobno" placeholder="Enter your mobile number"> <br><br> <br>
+        <input type="submit" value="Sign Up" formaction="/examportalapp/ragister/">
+    </form>
+</body>
+
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Register Page</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        input[type="text"], input[type="password"], input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #28a745;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #218838;
+            transform: translateY(-1px);
+        }
+
+        a.home {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a.home:hover {
+            text-decoration: underline;
+        }
+
+        span.message {
+            display: block;
+            margin-top: 15px;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <a href="/examportalapp/" class="home">Home Page</a>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Enter your username" required>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            <input type="tel" name="mobno" placeholder="Enter your mobile number" required>
+
+            <input type="submit" value="Sign Up" formaction="/examportalapp/ragister/">
+
+            {% if message %}
+                <span class="message">{{ message }}</span>
+            {% endif %}
+        </form>
+    </div>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Register Page</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f0f4f8;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+
+        .container a {
+            margin-right: 10px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container a:hover {
+            text-decoration: underline;
+        }
+
+        input[type="text"], input[type="password"], input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="submit"] {
+            padding: 10px 15px;
+            margin: 5px 5px 0 0;
+            border: none;
+            border-radius: 6px;
+            background: #28a745;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #218838;
+        }
+
+        span.message {
+            display: block;
+            margin-top: 15px;
+            color: red;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="/examportalapp/">Home Page</a>
+        <hr>
+
+        <!-- Make sure method="POST" and csrf_token exist -->
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Enter your username" value="{{ udata.username|default:'' }}" required>
+            <input type="password" name="password" placeholder="Enter your password" value="{{ udata.password|default:'' }}" required>
+            <input type="tel" name="mobno" placeholder="Enter your mobile number" value="{{ udata.mobno|default:'' }}" required>
+
+            <input type="submit" value="Sign Up" formaction="/examportalapp/ragister/">
+        </form>
+
+        {% if message %}
+            <span class="message">{{ message }}</span>
+        {% endif %}
+    </div>
+</body>
+
+</html>
+

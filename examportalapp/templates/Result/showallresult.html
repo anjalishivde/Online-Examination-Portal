@@ -1,0 +1,134 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        tr,
+        td,
+        th {
+            border: 3px solid red;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+    </style>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+</head>
+
+<body>
+
+    <button ><a href="/examportalapp/logoutuser1/">Logout</a></button>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Subject</th>
+            <th>score</th>
+        </tr>
+        {% for rd in rdb %}
+        <tr>
+            <td>{{rd.username.username}}</td>
+            <td>{{rd.subject}}</td>
+            <td>{{rd.score}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Results</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 20px;
+        }
+
+        .logout-btn {
+            display: inline-block;
+            padding: 6px 14px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .logout-btn:hover {
+            background-color: #a71d2a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e6f2ff;
+        }
+
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="/examportalapp/logoutuser1/" class="logout-btn">Logout</a>
+
+    <h2>All Student Scores</h2>
+
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Subject</th>
+            <th>Score</th>
+        </tr>
+
+        {% for rd in rdb %}
+        <tr>
+            <td>{{ rd.username.username }}</td>
+            <td>{{ rd.subject }}</td>
+            <td>{{ rd.score }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No records available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Questions</title>
+    <style>
+        table, tr, td, th {
+            border: 2px solid black;
+            padding: 5px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<h2>All Questions</h2>
+<button><a href="/examportalapp/logoutuser1/">Logout</a></button>
+
+<table>
+    <tr>
+        <th>Q No</th>
+        <th>Question</th>
+        <th>Option 1</th>
+        <th>Option 2</th>
+        <th>Option 3</th>
+        <th>Option 4</th>
+        <th>Answer</th>
+    </tr>
+    {% for q in qdata %}
+    <tr>
+        <td>{{ q.qno }}</td>
+        <td>{{ q.qtext }}</td>
+        <td>{{ q.op1 }}</td>
+        <td>{{ q.op2 }}</td>
+        <td>{{ q.op3 }}</td>
+        <td>{{ q.op4 }}</td>
+        <td>{{ q.ans }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No questions available</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Questions</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Logout Button */
+        .logout-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .logout-btn:hover {
+            background-color: #a71d2a;
+        }
+
+        /* Table Styling */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        table, th, td {
+            border: 1px solid #333;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e6f2ff;
+        }
+
+        .no-data {
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>All Questions</h2>
+
+<a href="/examportalapp/logoutuser1/" class="logout-btn">Logout</a>
+
+<table>
+    <tr>
+        <th>Q No</th>
+        <th>Question</th>
+        <th>Option 1</th>
+        <th>Option 2</th>
+        <th>Option 3</th>
+        <th>Option 4</th>
+        <th>Answer</th>
+    </tr>
+
+    {% for q in qdata %}
+    <tr>
+        <td>{{ q.qno }}</td>
+        <td>{{ q.qtext }}</td>
+        <td>{{ q.op1 }}</td>
+        <td>{{ q.op2 }}</td>
+        <td>{{ q.op3 }}</td>
+        <td>{{ q.op4 }}</td>
+        <td>{{ q.ans }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7" class="no-data">No questions available</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+

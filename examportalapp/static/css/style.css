@@ -1,0 +1,177 @@
+/* ---------- General Page Styles ---------- */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Container */
+.exam-container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    width: 600px;
+    max-width: 95%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.exam-container:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Headings */
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #007bff;
+}
+
+/* Username & Messages */
+.username {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.message {
+    display: block;
+    margin-top: 8px;
+    color: #555;
+    font-size: 14px;
+}
+
+/* ---------- Timer ---------- */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.timer {
+    font-size: 16px;
+    font-weight: bold;
+    color: #dc3545;
+    background: #ffe6e6;
+    padding: 6px 14px;
+    border-radius: 8px;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* ---------- Progress Bar ---------- */
+.progress-container {
+    margin-top: 15px;
+}
+
+.progress-text {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 100%;
+    background: #e9ecef;
+    height: 14px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #28a745;
+    width: 0%;
+    transition: width 0.4s ease-in-out;
+}
+
+/* ---------- Question Section ---------- */
+.qtext {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.options label {
+    background: #f8f9fc;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.options label:hover {
+    background: #e6f0ff;
+    transform: translateX(4px);
+}
+
+/* Radio / Checkbox Hidden Inputs */
+.options input[type="radio"],
+.options input[type="checkbox"] {
+    display: none;
+}
+
+.options input[type="radio"]:checked + label,
+.options input[type="checkbox"]:checked + label {
+    background: #cce5ff;
+    border: 1px solid #007bff;
+}
+
+/* ---------- Navigation Buttons ---------- */
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.nav-buttons input[type="submit"] {
+    padding: 10px 22px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #007bff;
+    color: white;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.nav-buttons input[type="submit"]:hover {
+    background: #e30f0f;
+    transform: scale(1.05);
+}
+
+/* End Exam Button */
+.end-btn {
+    background: #7d3cff; /* vibrant purple */
+}
+
+.end-btn:hover {
+    background: #9f5bff;
+    transform: scale(1.05);
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 650px) {
+    .exam-container {
+        width: 95%;
+        padding: 20px 25px;
+    }
+
+    .nav-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

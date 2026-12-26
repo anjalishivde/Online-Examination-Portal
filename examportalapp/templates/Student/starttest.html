@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Question</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .exam-container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .qtext {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+       .options input[type="radio"] {
+       display: inline-block;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+        
+
+        .options label {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .nav-buttons button {
+            padding: 10px 15px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-buttons button:hover {
+            opacity: 0.85;
+        }
+
+        .end-btn {
+            background: hsl(252, 78%, 30%);
+            color: white;
+        }
+
+        .progress-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .message {
+            display: block;
+            margin-top: 10px;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="exam-container">
+        <header>
+            <div class="header-top">
+                <span class="username">👤 {{ request.session.username }}</span>
+            </div>
+            <hr>
+
+            {% if message %}
+                <span class="message">{{ message }}</span>
+            {% endif %}
+
+            <div class="progress-container">
+                <span class="progress-text">
+                    Question {{ qno }} of {{ total }}
+                </span>
+            </div>
+        </header>
+
+        <main>
+            <form method="post" action="{% url 'examportalapp:starttest' %}?subject={{ request.GET.subject }}">
+                {% csrf_token %}
+
+                <input type="hidden" name="qno" value="{{ question.qno }}">
+                <input type="hidden" name="subject" value="{{ question.subject }}">
+
+                <div class="question-box">
+                    <p class="qtext">{{ question.qno }}: {{ question.qtext }}</p>
+
+                    <div class="options">
+                        <label>
+                            <input type="radio" name="option" value="{{ question.op1 }}" required> {{ question.op1 }}
+                        </label>
+                        <label>
+                            <input type="radio" name="option" value="{{ question.op2 }}" required> {{ question.op2 }}
+                        </label>
+                        <label>
+                            <input type="radio" name="option" value="{{ question.op3 }}" required> {{ question.op3 }}
+                        </label>
+                        <label>
+                            <input type="radio" name="option" value="{{ question.op4 }}" required> {{ question.op4 }}
+                        </label>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="submit" name="previous">⏮ Previous</button>
+                    <button type="submit" name="next">⏭ Next</button>
+                    <button type="submit" name="submit" class="end-btn">⏹ End Exam</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>
+

@@ -1,0 +1,119 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+
+  <link rel="stylesheet" href="{% static 'css/questions.css' %}">
+
+</head>
+<body>
+        <span>Welcome {{request.session.username}}</span>
+        <br><br><hr>
+    <form >
+        Subject : <select name="subject">
+            <option >Select a subject</option>
+            <option >python</option>
+            <option >math</option>
+        </select> <br><br><br>
+
+        <input type="submit" value="Start Test" formaction="/examportalapp/starttest/">
+    </form>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Test</title>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/questions.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            text-align: center;
+            width: 350px;
+        }
+
+        .welcome {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        select:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 6px #4caf50aa;
+            outline: none;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="welcome">
+            Welcome {{ request.session.username }}
+        </div>
+
+        <form method="POST" action="/examportalapp/starttest/">
+            {% csrf_token %}
+
+            <label>Select Subject</label>
+            <select name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="python">Python</option>
+                <option value="math">Math</option>
+            </select>
+
+            <input type="submit" value="Start Test">
+        </form>
+    </div>
+
+</body>
+</html>

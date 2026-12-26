@@ -1,0 +1,158 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        tr,
+        td,
+        th {
+            border: 3px solid red;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+    </style>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+</head>
+
+<body>
+    <a href="/examportalapp/givemeragister/">Add User</a>&nbsp;&nbsp;&nbsp;
+    <a href="">Show User</a>&nbsp;&nbsp;&nbsp;
+    <a href="">Update User</a>&nbsp;&nbsp;&nbsp;
+    <a href="">Delete User</a>&nbsp;&nbsp;&nbsp;
+    <a href="/examportalapp/showalluser/">Show All User</a>
+    <a href="/examportalapp/">Home Page</a>
+
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>password</th>
+            <th>mobile no</th>
+            <th>Delete User</th>
+        </tr>
+        {% for ud in udata %}
+        <tr>
+            <td>{{ud.username}}</td>
+            <td>{{ud.password}}</td>
+            <td>{{ud.mobno}}</td>
+            <td><a href="/examportalapp/deleteusershowall/?username={{ud.username}}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 20px;
+            background: #f0f4f8;
+        }
+
+        .nav-links {
+            margin-bottom: 20px;
+        }
+
+        .nav-links a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e6f2ff;
+        }
+
+        a.delete-btn {
+            color: white;
+            background-color: #dc3545;
+            padding: 5px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a.delete-btn:hover {
+            background-color: #a71d2a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav-links">
+        <a href="/examportalapp/givemeragister/">Add User</a>
+        <a href="#">Show User</a>
+        <a href="#">Update User</a>
+        <a href="#">Delete User</a>
+        <a href="/examportalapp/showalluser/">Show All User</a>
+        <a href="/examportalapp/">Home Page</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Password</th>
+            <th>Mobile No</th>
+            <th>Delete User</th>
+        </tr>
+
+        {% for ud in udata %}
+        <tr>
+            <td>{{ ud.username }}</td>
+            <td>{{ ud.password }}</td>
+            <td>{{ ud.mobno }}</td>
+            <td><a href="/examportalapp/deleteusershowall/?username={{ ud.username }}" class="delete-btn">Delete</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No users available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
